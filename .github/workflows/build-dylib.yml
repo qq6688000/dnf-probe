@@ -1,0 +1,54 @@
+name: DNFProbe dylib only (Apple arm64)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: dnfprobe-dylib
+  cancel-in-progress: false
+jobs:
+  dylib:
+    runs-on: macos-26
+    timeout-minutes: 25
+    env:
+      THEOS: /opt/theos
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Prepare Apple compiler and pinned Theos
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          bash ci/setup.sh 2>&1 | tee dist/setup.log
+      - name: Build dylib only; do not package DEB
+        shell: bash
+        run: |
+          set -euo pipefail
+          export THEOS=/opt/theos
+          export PATH=/opt/theos/toolchain/linux/iphone/bin:$PATH
+          make all FINALPACKAGE=1 2>&1 | tee dist/build.log
+          python3 ci/artifact.py finalize .theos/obj/arm64/DNFProbe.dylib dist
+          cp DNFProbe.plist dist/
+          test ! -d packages
+      - name: Preserve downloadable dylib and build evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          printf 'run_id=%s\nsource_commit=%s\nattempt=%s\n' "$GITHUB_RUN_ID" "$GITHUB_SHA" "$GITHUB_RUN_ATTEMPT" > dist/run.txt
+          export GIT_INDEX_FILE="$RUNNER_TEMP/dnfprobe-$GITHUB_RUN_ID.index"
+          git read-tree --empty
+          git add -f dist
+          tree=$(git write-tree)
+          commit=$(git -c user.name='github-actions[bot]' -c user.email='41898282+users.noreply.github.com' commit-tree "$tree" -m "DNFProbe dylib $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT")
+          git push origin "$commit:refs/heads/artifacts/run-$GITHUB_RUN_ID-attempt-$GITHUB_RUN_ATTEMPT"
+      - name: Upload dylib and evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: DNFProbe-dylib-arm64
+          path: dist/
+          retention-days: 30
+          if-no-files-found: error
