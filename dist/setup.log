@@ -1,0 +1,93 @@
+Xcode 26.6
+Build version 17F113
+Apple clang version 21.0.0 (clang-2100.1.1.101)
+Target: arm64-apple-darwin25.6.0
+Thread model: posix
+InstalledDir: /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
+[33mWarning:[0m gnu-tar 1.35_1 is already installed and up-to-date.
+To reinstall 1.35_1, run:
+  brew reinstall gnu-tar
+[32m==>[0m [1mDownloading bottle manifests[0m
+✔︎ Bottle Manifest ldid (2.1.5_2)
+✔︎ Bottle Manifest dpkg (1.23.12)
+[34m==>[0m [1mWould install 2 formulae:[0m
+ldid  2.1.5_2  (75.2KB)
+dpkg  1.23.12  (3.2MB)
+[34m==>[0m [1mWould install 1 dependency for ldid:[0m
+libplist 2.8.1
+[34m==>[0m [1mWould install 2 dependencies for dpkg:[0m
+gpatch  2.8.1
+libmd   1.3.0
+[32m==>[0m [1mFetching downloads for: [32mldid[39m and [32mdpkg[39m[0m
+✔︎ Bottle Manifest libplist (2.8.1)
+✔︎ Bottle Manifest gpatch (2.8.1)
+✔︎ Bottle Manifest libmd (1.3.0)
+✔︎ Bottle ldid (2.1.5_2)
+✔︎ Bottle libplist (2.8.1)
+✔︎ Bottle gpatch (2.8.1)
+✔︎ Bottle dpkg (1.23.12)
+✔︎ Bottle libmd (1.3.0)
+[32m==>[0m [1mInstalling ldid dependency: [32mlibplist[39m (2.8.1)[0m
+[34m==>[0m [1mPouring libplist--2.8.1.arm64_tahoe.bottle.tar.gz[0m
+🍺  /opt/homebrew/Cellar/libplist/2.8.1: 33 files, 665.4KB
+[32m==>[0m [1mInstalling [32mldid[39m[0m
+[34m==>[0m [1mPouring ldid--2.1.5_2.arm64_tahoe.bottle.tar.gz[0m
+🍺  /opt/homebrew/Cellar/ldid/2.1.5_2: 6 files, 285.3KB
+[32m==>[0m [1mInstalling dependencies for dpkg:[0m [32mgpatch[39m and [32mlibmd[39m[0m
+[32m==>[0m [1mInstalling dpkg dependency: [32mgpatch[39m (2.8.1)[0m
+[34m==>[0m [1mPouring gpatch--2.8.1.arm64_tahoe.bottle.tar.gz[0m
+🍺  /opt/homebrew/Cellar/gpatch/2.8.1: 12 files, 400.4KB
+[32m==>[0m [1mInstalling dpkg dependency: [32mlibmd[39m (1.3.0)[0m
+[34m==>[0m [1mPouring libmd--1.3.0.arm64_tahoe.bottle.tar.gz[0m
+🍺  /opt/homebrew/Cellar/libmd/1.3.0: 138 files, 1.1MB
+[32m==>[0m [1mInstalling [32mdpkg[39m[0m
+[34m==>[0m [1mPouring dpkg--1.23.12.arm64_tahoe.bottle.tar.gz[0m
+🍺  /opt/homebrew/Cellar/dpkg/1.23.12: 646 files, 12.5MB
+[32m==>[0m [1mCaveats[0m
+[34m==>[0m [1mdpkg[0m
+This installation of dpkg is not configured to install software, so
+commands such as `dpkg -i`, `dpkg --configure` will fail.
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /opt/theos/.git/
+From https://github.com/roothide/theos
+ * branch            958fea4f779943505b15b93c88bb4db8d97b346d -> FETCH_HEAD
+HEAD is now at 958fea4 [submodules] fork-sync pointers
+Submodule 'vendor/dm.pl' (https://github.com/theos/dm.pl.git) registered for path 'vendor/dm.pl'
+Submodule 'vendor/include' (https://github.com/roothide/headers.git) registered for path 'vendor/include'
+Submodule 'vendor/lib' (https://github.com/roothide/lib.git) registered for path 'vendor/lib'
+Submodule 'vendor/logos' (https://github.com/theos/logos.git) registered for path 'vendor/logos'
+Submodule 'vendor/nic' (https://github.com/theos/nic.git) registered for path 'vendor/nic'
+Submodule 'vendor/orion' (https://github.com/theos/orion.git) registered for path 'vendor/orion'
+Submodule 'vendor/swift-support' (https://github.com/theos/swift-support.git) registered for path 'vendor/swift-support'
+Submodule 'vendor/templates' (https://github.com/theos/templates.git) registered for path 'vendor/templates'
+Cloning into '/opt/theos/vendor/dm.pl'...
+Cloning into '/opt/theos/vendor/include'...
+Cloning into '/opt/theos/vendor/lib'...
+Cloning into '/opt/theos/vendor/logos'...
+Cloning into '/opt/theos/vendor/nic'...
+Cloning into '/opt/theos/vendor/orion'...
+Cloning into '/opt/theos/vendor/swift-support'...
+Cloning into '/opt/theos/vendor/templates'...
+Submodule path 'vendor/dm.pl': checked out 'd9a3b72e274226dd2823c0a7c1d6d05099f4f51c'
+Submodule path 'vendor/include': checked out 'e1132e2bbc3ca15c50e2311bcd349cb7353409e1'
+Submodule path 'vendor/lib': checked out '85e9b5b8aff11bbefc59525c64c8f55149926e56'
+Submodule path 'vendor/logos': checked out '365a4e7028234e90bc2cbc724e5c87607130d3b3'
+Submodule path 'vendor/nic': checked out '4e7adcbeac2e4636b91e2f76341adfe4c4d0ceec'
+Submodule path 'vendor/orion': checked out '762159dc214d5aafa2edfc7554c659fc3c658b5b'
+Submodule 'fishhook' (https://github.com/facebook/fishhook.git) registered for path 'vendor/orion/fishhook'
+Cloning into '/opt/theos/vendor/orion/fishhook'...
+Submodule path 'vendor/orion/fishhook': checked out 'aadc161ac3b80db07a9908851839a17ba63a9eb1'
+Submodule path 'vendor/swift-support': checked out '4cf59ff04cdb2ceb27ea2228753e0497297b6182'
+Submodule path 'vendor/templates': checked out '6c3944e281c4726f1383755d0fbb642840312d28'
