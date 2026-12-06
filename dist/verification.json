@@ -1,0 +1,23 @@
+{
+  "status": "PASS_STATIC_DYLIB_ONLY",
+  "architecture": "arm64",
+  "upstream_abi_preserved": true,
+  "cpu_subtype": "0x0",
+  "install_id": "@rpath/DNFProbe.dylib",
+  "dependencies": [
+    "/usr/lib/libSystem.B.dylib"
+  ],
+  "signature_directories": [
+    {
+      "hash_type": 2,
+      "code_slots": 25,
+      "all_pages_match": true
+    }
+  ],
+  "bytes": 101392,
+  "sha256": "bb3fdb1fec52f9ad6ace6e8b8d7430a705db60b100737b15bbb49b278b36a13e",
+  "device_runtime_tested": false,
+  "installed": false,
+  "source_commit": "38032531b01eb1272d308ae28cfbdc7aa61daa6e",
+  "source_sha256": "5e415b54e10111703a702b7a77604ccb0dd5a8eb71fcb84446ca0fa9446e256c"
+}
