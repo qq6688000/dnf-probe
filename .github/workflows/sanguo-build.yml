@@ -1,0 +1,33 @@
+name: Sanguo Cheat Build
+on:
+  workflow_dispatch:
+  push:
+    paths: ['sanguo/**', '.github/workflows/sanguo-build.yml']
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ldid
+        run: brew install ldid 2>/dev/null || true
+      - name: Compile arm64 dylib
+        run: |
+          set -e
+          SDK=$(xcrun --sdk iphoneos --show-sdk-path)
+          echo "SDK=$SDK"
+          clang -target arm64-apple-ios14.0 -isysroot "$SDK" \
+                -fobjc-arc -fPIC -O2 -c sanguo/cheat.m -o cheat.o
+          ld -dylib -arch arm64 -platform_version ios 14.0 14.0 \
+             -syslibroot "$SDK" \
+             -F "$SDK/System/Library/Frameworks" \
+             cheat.o \
+             -framework UIKit -framework Foundation -framework CoreGraphics \
+             -o sanguo_cheat.dylib
+          ldid -S sanguo_cheat.dylib || codesign -s - sanguo_cheat.dylib || true
+          file sanguo_cheat.dylib
+          ls -la sanguo_cheat.dylib
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sanguo_cheat
+          path: sanguo_cheat.dylib
